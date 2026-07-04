@@ -8,12 +8,14 @@
 
 import { ZxcvbnFactory } from "@zxcvbn-ts/core";
 import * as zxcvbnCommon from "@zxcvbn-ts/language-common";
+import * as zxcvbnEn from "@zxcvbn-ts/language-en";
 import { toHex, utf8 } from "./crypto/encoding";
 import type { VaultItem } from "./items";
 
 const strengthChecker = new ZxcvbnFactory({
-  dictionary: zxcvbnCommon.dictionary,
+  dictionary: { ...zxcvbnCommon.dictionary, ...zxcvbnEn.dictionary },
   graphs: zxcvbnCommon.adjacencyGraphs,
+  translations: zxcvbnEn.translations,
 });
 
 function zxcvbn(password: string) {
@@ -62,7 +64,7 @@ export function findWeak(items: VaultItem[]): AuditFinding[] {
         kind: "weak",
         detail:
           result.feedback.warning ||
-          `Crackable in ${result.crackTimesDisplay.offlineSlowHashing1e4PerSecond}`,
+          `Offline crack estimate: ${result.crackTimes.offlineSlowHashingXPerSecond.display}`,
       });
     }
   }

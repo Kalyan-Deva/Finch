@@ -19,7 +19,7 @@
 One Next.js 16 repo (App Router, TypeScript, Tailwind v4), two trust domains:
 
 ### Client (browser) — trusted with secrets
-- **Secret Key**: 26 random chars, formatted `F1-XXXXXX-XXXXXX-XXXXX-XXXXX-XXXXX` (F1 = "Finch v1", mirrors 1Password's `A3` prefix). Generated at signup via `crypto.getRandomValues`, never sent to the server, stored device-side, re-entered on new devices.
+- **Secret Key**: 27 random chars (~132 bits), formatted `F1-XXXXXX-XXXXXX-XXXXX-XXXXX-XXXXX` (F1 = "Finch v1", mirrors 1Password's `A3` prefix). Generated at signup via `crypto.getRandomValues`, never sent to the server, stored device-side, re-entered on new devices.
 - **2SKD**: `AUK = HKDF(secretKey, salt=email) XOR PBKDF2-SHA256(password, salt=serverSalt, 650k iters)`. Both secrets required; a server breach + weak password yields nothing without the Secret Key.
 - **Key hierarchy**: AUK (AES-256) wraps the **vault key**; the vault key encrypts items with AES-256-GCM. Rewrapping ≪ re-encrypting: password change touches one blob.
 - **SRP-x**: also derived via 2SKD (separate HKDF info/purpose), so the SRP verifier is useless without both secrets too.

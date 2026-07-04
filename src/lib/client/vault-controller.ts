@@ -20,7 +20,6 @@ import {
   generateVaultKey,
   unwrapVaultKey,
   wrapVaultKey,
-  type EncryptedBlob,
 } from "../crypto/vault";
 import {
   clientEphemeral,

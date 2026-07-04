@@ -17,7 +17,6 @@ import {
   fromBase64url,
   randomBytes,
   toBase64url,
-  utf8,
 } from "@/lib/crypto/encoding";
 import { deriveAuk, deriveSrpX } from "@/lib/crypto/kdf";
 import {
