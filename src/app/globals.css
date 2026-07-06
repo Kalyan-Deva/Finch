@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
-/* Finch theme: plum night + raspberry.
+/* Finch theme: true dark with the raspberry/plum palette as accents.
    Palette: #E23E57 · #88304E · #522546 · #311D3F */
 :root {
-  --background: #311d3f;
-  --surface: #3b2449;
-  --surface-2: #522546;
-  --border: #6a3158;
-  --foreground: #f3eaef;
-  --muted: #bb96ac;
+  --background: #0f0a16;
+  --surface: #171020;
+  --surface-2: #21172e;
+  --border: #382544;
+  --foreground: #ece7ee;
+  --muted: #9c8ba6;
   --accent: #e23e57;
-  --accent-soft: rgba(226, 62, 87, 0.16);
+  --accent-soft: rgba(226, 62, 87, 0.14);
   --danger: #ff7a8c;
   --success: #5fc294;
 }
