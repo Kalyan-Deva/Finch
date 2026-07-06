@@ -81,28 +81,39 @@ export function VaultView({
 
   return (
     <div className="flex h-screen flex-col">
-      <header className="flex items-center gap-4 border-b border-edge bg-surface px-4 py-3 backdrop-blur-2xl">
+      <header className="flex flex-wrap items-center gap-2 border-b border-edge bg-surface px-3 py-2.5 backdrop-blur-2xl sm:gap-4 sm:px-4 sm:py-3">
         <div className="flex items-center gap-2 select-none">
           <FinchLogo className="h-7 w-7" />
-          <span className="font-semibold">Finch</span>
+          <span className="hidden font-semibold sm:inline">Finch</span>
         </div>
         <input
-          className={`${inputCls} max-w-xs`}
+          className={`${inputCls} min-w-0 flex-1 sm:max-w-xs`}
           placeholder="Search vault…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <div className="ml-auto flex items-center gap-2">
-          <span className="text-xs text-muted" title="Sync status">{syncState}</span>
-          <Button variant="ghost" onClick={doSync}>Sync</Button>
-          <Button variant="ghost" onClick={() => setPanel("generator")}>Generator</Button>
-          <Button variant="ghost" onClick={() => setPanel("watchtower")}>Watchtower</Button>
-          <Button variant="ghost" onClick={onLock} title={email}>Lock</Button>
+        <div className="flex items-center gap-1.5 sm:ml-auto sm:gap-2">
+          <span className="hidden text-xs text-muted md:inline" title="Sync status">
+            {syncState}
+          </span>
+          <Button variant="ghost" className="!px-2.5 sm:!px-4" onClick={doSync}>Sync</Button>
+          <Button variant="ghost" className="!px-2.5 sm:!px-4" onClick={() => setPanel("generator")}>
+            <span className="sm:hidden">Gen</span>
+            <span className="hidden sm:inline">Generator</span>
+          </Button>
+          <Button variant="ghost" className="!px-2.5 sm:!px-4" onClick={() => setPanel("watchtower")}>
+            <span className="sm:hidden">Watch</span>
+            <span className="hidden sm:inline">Watchtower</span>
+          </Button>
+          <Button variant="ghost" className="!px-2.5 sm:!px-4" onClick={onLock} title={email}>Lock</Button>
         </div>
       </header>
 
       <div className="flex min-h-0 flex-1">
-        <aside className="flex w-72 shrink-0 flex-col border-r border-edge bg-surface backdrop-blur-2xl">
+        {/* Phone: list and detail are alternating full-width screens; ≥md they sit side by side. */}
+        <aside
+          className={`${selected ? "hidden md:flex" : "flex"} w-full shrink-0 flex-col border-edge bg-surface backdrop-blur-2xl md:w-72 md:border-r`}
+        >
           <div className="flex items-center justify-between px-4 py-3">
             <span className="text-xs font-medium uppercase tracking-wider text-muted">
               {items.length} item{items.length === 1 ? "" : "s"}
@@ -137,10 +148,13 @@ export function VaultView({
           </ul>
         </aside>
 
-        <section className="min-w-0 flex-1 overflow-y-auto p-6">
+        <section
+          className={`${selected ? "block" : "hidden md:block"} min-w-0 flex-1 overflow-y-auto p-4 sm:p-6`}
+        >
           {selected ? (
             <ItemDetail
               item={selected}
+              onBack={() => setSelectedId(null)}
               onEdit={() => setEditing(selected)}
               onDelete={() => handleDelete(selected.id)}
             />
@@ -194,10 +208,12 @@ function CopyButton({ value, label }: { value: string; label: string }) {
 
 function ItemDetail({
   item,
+  onBack,
   onEdit,
   onDelete,
 }: {
   item: VaultItem;
+  onBack: () => void;
   onEdit: () => void;
   onDelete: () => void;
 }) {
@@ -205,6 +221,12 @@ function ItemDetail({
 
   return (
     <div className="mx-auto max-w-2xl">
+      <button
+        onClick={onBack}
+        className="mb-3 flex cursor-pointer items-center gap-1 text-sm text-muted transition hover:text-foreground md:hidden"
+      >
+        ← All items
+      </button>
       <div className="mb-6 flex items-start justify-between gap-4">
         <div>
           <h2 className="text-xl font-semibold">{item.title || "Untitled"}</h2>

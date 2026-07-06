@@ -41,11 +41,20 @@ type Phase =
 
 export default function FinchApp() {
   const [phase, setPhase] = useState<Phase>({ name: "loading" });
+  const [insecure, setInsecure] = useState(false);
 
   useEffect(() => {
-    getLocalAccount().then((account) => {
+    (async () => {
+      // WebCrypto only exists in secure contexts (HTTPS or localhost). Opening
+      // the dev server from another device via plain http://<ip>:port strips
+      // crypto.subtle and nothing can work — say so instead of failing weirdly.
+      if (!window.isSecureContext || !crypto?.subtle) {
+        setInsecure(true);
+        return;
+      }
+      const account = await getLocalAccount();
       setPhase(account ? { name: "locked", email: account.email } : { name: "welcome" });
-    });
+    })();
   }, []);
 
   const lock = useCallback(() => {
@@ -90,6 +99,30 @@ export default function FinchApp() {
     }
     setPhase({ name: "unlocked", email, vaultKey, items: finalItems, sessionToken, offline });
   }, []);
+
+  if (insecure) {
+    return (
+      <Shell>
+        <div className="glass w-full max-w-md rounded-2xl p-6">
+          <h2 className="mb-2 text-lg font-medium">Secure context required</h2>
+          <p className="text-sm text-muted">
+            Browsers only expose WebCrypto on <span className="font-mono">https://</span> pages
+            or <span className="font-mono">localhost</span> — and Finch does all of its
+            encryption with WebCrypto, so it can&apos;t run from{" "}
+            <span className="font-mono">{typeof window !== "undefined" ? window.location.origin : ""}</span>.
+          </p>
+          <ul className="mt-3 list-disc pl-5 text-sm text-muted">
+            <li>On this machine: use <span className="font-mono">http://localhost:3010</span></li>
+            <li>
+              From a phone: run <span className="font-mono">npx next dev --experimental-https</span>{" "}
+              and open <span className="font-mono">https://&lt;pc-ip&gt;:3010</span>, or tunnel
+              (e.g. <span className="font-mono">cloudflared</span>, <span className="font-mono">ngrok</span>)
+            </li>
+          </ul>
+        </div>
+      </Shell>
+    );
+  }
 
   switch (phase.name) {
     case "loading":
