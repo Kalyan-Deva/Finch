@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
-/* Finch theme: deep slate night + goldfinch amber. */
+/* Finch theme: plum night + raspberry.
+   Palette: #E23E57 · #88304E · #522546 · #311D3F */
 :root {
-  --background: #0b0d12;
-  --surface: #12151d;
-  --surface-2: #191d28;
-  --border: #262b3a;
-  --foreground: #e8e6df;
-  --muted: #8b8fa3;
-  --accent: #f2b33d;
-  --accent-soft: rgba(242, 179, 61, 0.14);
-  --danger: #e4604e;
-  --success: #58b98a;
+  --background: #311d3f;
+  --surface: #3b2449;
+  --surface-2: #522546;
+  --border: #6a3158;
+  --foreground: #f3eaef;
+  --muted: #bb96ac;
+  --accent: #e23e57;
+  --accent-soft: rgba(226, 62, 87, 0.16);
+  --danger: #ff7a8c;
+  --success: #5fc294;
 }
 
 @theme inline {
