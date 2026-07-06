@@ -81,7 +81,7 @@ export function VaultView({
 
   return (
     <div className="flex h-screen flex-col">
-      <header className="flex items-center gap-4 border-b border-edge bg-surface px-4 py-3">
+      <header className="flex items-center gap-4 border-b border-edge bg-surface px-4 py-3 backdrop-blur-2xl">
         <div className="flex items-center gap-2 select-none">
           <FinchLogo className="h-7 w-7" />
           <span className="font-semibold">Finch</span>
@@ -102,7 +102,7 @@ export function VaultView({
       </header>
 
       <div className="flex min-h-0 flex-1">
-        <aside className="flex w-72 shrink-0 flex-col border-r border-edge bg-surface">
+        <aside className="flex w-72 shrink-0 flex-col border-r border-edge bg-surface backdrop-blur-2xl">
           <div className="flex items-center justify-between px-4 py-3">
             <span className="text-xs font-medium uppercase tracking-wider text-muted">
               {items.length} item{items.length === 1 ? "" : "s"}
@@ -219,7 +219,7 @@ function ItemDetail({
         </div>
       </div>
 
-      <dl className="flex flex-col gap-4 rounded-xl border border-edge bg-surface p-5">
+      <dl className="glass flex flex-col gap-4 rounded-xl p-5">
         {item.username ? (
           <Row label="username">
             <span className="font-mono text-sm">{item.username}</span>
@@ -403,7 +403,7 @@ export function Modal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-edge bg-surface p-6 shadow-2xl">
+      <div className="glass max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl p-6">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-lg font-medium">{title}</h3>
           <button

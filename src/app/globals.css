@@ -1,18 +1,24 @@
 @import "tailwindcss";
 
-/* Finch theme: true dark with the raspberry/plum palette as accents.
-   Palette: #E23E57 · #88304E · #522546 · #311D3F */
+/* Finch theme: matte black glassmorphism.
+   Base is near-black; the raspberry/plum palette (#E23E57 · #88304E ·
+   #522546 · #311D3F) lives in glowing blobs behind frosted panels;
+   buttons/icons are warm white-beige. */
 :root {
-  --background: #0f0a16;
-  --surface: #171020;
-  --surface-2: #21172e;
-  --border: #382544;
-  --foreground: #ece7ee;
-  --muted: #9c8ba6;
-  --accent: #e23e57;
-  --accent-soft: rgba(226, 62, 87, 0.14);
-  --danger: #ff7a8c;
-  --success: #5fc294;
+  --background: #0a0a0b;
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-2: rgba(255, 255, 255, 0.09);
+  --border: rgba(255, 255, 255, 0.13);
+  --foreground: #f1ede3;
+  --muted: #aaa397;
+  --accent: #ece4d2;
+  --accent-soft: rgba(236, 228, 210, 0.12);
+  --danger: #ff8a99;
+  --success: #6fcf9f;
+  --glow-1: #e23e57;
+  --glow-2: #88304e;
+  --glow-3: #522546;
+  --glow-4: #311d3f;
 }
 
 @theme inline {
@@ -38,6 +44,96 @@ body {
 
 ::selection {
   background: var(--accent-soft);
+}
+
+/* Frosted glass panel: translucent fill + backdrop blur + hairline border.
+   Highlight on the top edge sells the "lit glass" look. */
+.glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.04)
+  );
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 24px 48px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* Ambient light blobs drifting behind the glass. transform/opacity only. */
+.blob-field {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.75;
+  will-change: transform;
+}
+
+.blob-1 {
+  width: 45vw;
+  height: 45vw;
+  left: -10vw;
+  top: -12vw;
+  background: radial-gradient(circle, var(--glow-1) 0%, transparent 70%);
+  animation: drift-1 34s ease-in-out infinite alternate;
+}
+
+.blob-2 {
+  width: 38vw;
+  height: 38vw;
+  right: -8vw;
+  top: 20vh;
+  background: radial-gradient(circle, var(--glow-2) 0%, transparent 70%);
+  animation: drift-2 42s ease-in-out infinite alternate;
+}
+
+.blob-3 {
+  width: 42vw;
+  height: 42vw;
+  left: 22vw;
+  bottom: -18vw;
+  background: radial-gradient(circle, var(--glow-3) 0%, transparent 70%);
+  animation: drift-3 38s ease-in-out infinite alternate;
+}
+
+.blob-4 {
+  width: 30vw;
+  height: 30vw;
+  right: 24vw;
+  bottom: 8vh;
+  background: radial-gradient(circle, var(--glow-4) 0%, transparent 70%);
+  animation: drift-1 46s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift-1 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(12vw, 10vh) scale(1.15); }
+}
+
+@keyframes drift-2 {
+  from { transform: translate(0, 0) scale(1.1); }
+  to { transform: translate(-14vw, -8vh) scale(0.95); }
+}
+
+@keyframes drift-3 {
+  from { transform: translate(0, 0) scale(0.95); }
+  to { transform: translate(8vw, -12vh) scale(1.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none;
+  }
 }
 
 /* Emergency Kit print layout: hide the app, show only the kit card. */

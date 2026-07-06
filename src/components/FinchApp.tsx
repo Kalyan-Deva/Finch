@@ -243,7 +243,7 @@ export const inputCls =
 function Card({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
   return (
     <div
-      className={`w-full ${wide ? "max-w-xl" : "max-w-sm"} rounded-2xl border border-edge bg-surface p-6 shadow-xl shadow-black/30`}
+      className={`glass w-full ${wide ? "max-w-xl" : "max-w-sm"} rounded-2xl p-6`}
     >
       {children}
     </div>
